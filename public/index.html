@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SWABHUM - Swallow Building Humidifier</title>
+    <link rel="icon" href="assets/Logo.webp" type="image/x-icon">
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+            background-color: #f8fafc;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        p {
+            margin-bottom: 1rem;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .flex {
+            display: flex;
+        }
+        
+        .flex-col {
+            flex-direction: column;
+        }
+        
+        .items-center {
+            align-items: center;
+        }
+        
+        .justify-center {
+            justify-content: center;
+        }
+        
+        .justify-between {
+            justify-content: space-between;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .rounded-xl {
+            border-radius: 12px;
+        }
+        
+        .rounded-lg {
+            border-radius: 8px;
+        }
+        
+        .rounded-full {
+            border-radius: 9999px;
+        }
+        
+        .shadow-md {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .shadow-lg {
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .transition {
+            transition: all 0.3s ease;
+        }
+        
+        header {
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000; /* Meningkatkan z-index */
+            width: 100%;
+            -webkit-backface-visibility: hidden; /* Solusi untuk beberapa device mobile */
+            -webkit-transform: translateZ(0); /* Solusi untuk beberapa device mobile */
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px; /* Menambahkan padding vertikal */
+            height: 60px; /* Memberikan tinggi tetap */
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-container h1 {
+            font-size: 1.5rem;
+            color: #1e293b;
+            margin-left: 10px;
+        }
+        
+        .nav-desktop {
+            display: none;
+        }
+        
+        .nav-link {
+            position: relative;
+            margin-top: 9px;
+            color: #1e293b;
+            font-weight: 500;
+            margin-left: 20px;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: #004455;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .login-btn {
+            background-color: #004455;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 5px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin-left: 20px;
+        }
+        
+        .login-btn:hover {
+            background-color: #003344;
+            transform: translateY(-2px);
+        }
+        
+        #menu-toggle {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #1e293b;
+            cursor: pointer;
+        }
+        
+        #mobile-menu {
+            background-color: white;
+            width: 100%;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: absolute;
+            top: 60px; /* Sesuaikan dengan tinggi header */
+            left: 0;
+            z-index: 999;
+        }
+        
+        #mobile-menu .nav-link {
+            display: block;
+            margin: 10px 0;
+        }
+
+        /* CSS untuk mobile header */
+        .mobile-header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .mobile-login-btn {
+            display: none; /* Sembunyikan secara default */
+        }
+        
+        #home {
+            padding: 80px 0;
+            background-color: #e4e9f7;
+        }
+        
+        section {
+            border-radius: 16px;
+            margin-top: -40px;
+            overflow: hidden; /* Untuk memastikan konten di dalamnya juga mengikuti rounded corners */
+        }
+        
+        .hero-content {
+            width: 100%;
+            margin-bottom: 40px;
+        }
+        
+        .hero-content h2 {
+            font-size: 2.5rem;
+            color: #1e293b;
+            margin-bottom: 1rem;
+        }
+        
+        .hero-content h2 span {
+            color: #004455;
+        }
+        
+        .hero-content p {
+            font-size: 1.125rem;
+            color: #1e293b;
+            margin-bottom: 1.5rem;
+        }
+        
+        #features {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 2rem;
+            color: #1e293b;
+        }
+        
+        .section-title h2 span {
+            color: #004455;
+        }
+        
+        .section-title p {
+            max-width: 600px;
+            margin: 0 auto;
+            color: #666;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        
+        .feature-card {
+            padding: 32px;
+            border-radius: 12px;
+            background-color: #e4e9f7;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: #004455;
+            margin-bottom: 1rem;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.25rem;
+            color: #1e293b;
+            margin-bottom: 0.75rem;
+        }
+        
+        #benefits {
+            padding: 80px 0;
+            background-color: #e4e9f7;
+        }
+        
+        .benefits-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+        }
+        
+        .benefits-image {
+            width: 100%;
+        }
+        
+        .benefits-list {
+            width: 100%;
+        }
+        
+        .benefit-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 24px;
+        }
+        
+        .benefit-icon {
+            background-color: white;
+            padding: 12px;
+            border-radius: 9999px;
+            margin-right: 16px;
+        }
+        
+        .benefit-icon i {
+            font-size: 1.25rem;
+            color: #004455;
+        }
+        
+        .benefit-text h3 {
+            font-size: 1.25rem;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+        
+        #specs {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+        
+        .product-card {
+            padding: 32px;
+            border-radius: 12px;
+            background-color: #e4e9f7;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        
+        .product-header h3 {
+            font-size: 1.5rem;
+            color: #1e293b;
+        }
+        
+        .product-header p {
+            font-weight: 500;
+            color: #004455;
+        }
+        
+        .product-image {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 32px;
+        }
+        
+        .product-image img {
+            max-width: 300px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .spec-item {
+            display: flex;
+            justify-content: space-between;
+            padding-bottom: 12px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        #media {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .media-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+        
+        .media-section {
+            margin-bottom: 40px;
+        }
+        
+        .media-section h3 {
+            font-size: 1.5rem;
+            color: #1e293b;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+        
+        .docs-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        
+        .doc-card {
+            padding: 24px;
+            border-radius: 12px;
+            background-color: #e4e9f7;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .doc-card:hover {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .doc-icon {
+            background-color: white;
+            width: 64px;
+            height: 64px;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+        }
+        
+        .doc-icon i {
+            font-size: 1.5rem;
+            color: #004455;
+        }
+        
+        .doc-card h4 {
+            font-size: 1.125rem;
+            color: #1e293b;
+            margin-bottom: 16px;
+        }
+        .doc-card .download-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .doc-card .download-btn:not(:last-child) {
+            margin-right: 12px;
+        }
+        
+        .download-btn {
+            background-color: #004455;
+            gap: 100px;
+            color: white;
+            font-weight: 500;
+            padding: 8px 24px;
+            border-radius: 8px;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        
+        .download-btn:hover {
+            background-color: #003344;
+        }
+        
+        #team {
+            padding: 80px 0;
+            background-color: #e4e9f7;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .advisors-grid {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .team-card {
+            background-color: white;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            text-align: center;
+            width: 100%;
+            max-width: 350px;
+        }
+        
+        .team-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .team-image {
+            width: 128px;
+            height: 128px;
+            border-radius: 9999px;
+            object-fit: cover;
+            border: 4px solid #e6f2ff;
+            margin: 0 auto 16px;
+        }
+        
+        .team-card h4 {
+            font-size: 1.25rem;
+            color: #1e293b;
+            margin-bottom: 4px;
+        }
+        
+        .team-card p {
+            font-weight: 500;
+            color: #004455;
+            margin-bottom: 16px;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+        
+        .social-links a {
+            color: #004455;
+            font-size: 1.25rem;
+        }
+        
+        footer {
+            background-color: #004455;
+            color: white;
+            text-align: center;
+            padding: 16px 0;
+        }
+        
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 50;
+            background-color: #004455;
+            color: white;
+            width: 56px;
+            height: 56px;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            animation: bounce 2s infinite;
+        }
+        
+        .whatsapp-btn:hover {
+            background-color: #003344;
+        }
+        
+        .whatsapp-btn i {
+            font-size: 1.5rem;
+        }
+        
+        #back-to-top {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            z-index: 50;
+            background-color: #004455;
+            color: white;
+            width: 48px;
+            height: 48px;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        #back-to-top:hover {
+            background-color: #003344;
+        }
+        
+        .mediaplayer {
+            border-radius: 0 0 12px 12px;
+            overflow: hidden;
+        }
+
+        lite-youtube {
+            background-color: #000;
+            position: relative;
+            display: block;
+            contain: content;
+            background-position: center center;
+            background-size: cover;
+            cursor: pointer;
+            max-width: 720px;
+            border-radius: 12px 12px 12px 12px;
+        }
+
+        lite-youtube::before {
+            content: attr(data-title);
+            display: block;
+            position: absolute;
+            top: 0;
+            background-image: linear-gradient(180deg, rgb(0 0 0 / 67%) 0%, rgb(0 0 0 / 54%) 14%, rgb(0 0 0 / 15%) 54%, rgb(0 0 0 / 5%) 72%, rgb(0 0 0 / 0%) 94%);
+            height: 99px;
+            width: 100%;
+            font-family: "YouTube Noto",Roboto,Arial,Helvetica,sans-serif;
+            color: hsl(0deg 0% 93.33%);
+            text-shadow: 0 0 2px rgba(0,0,0,.5);
+            font-size: 18px;
+            padding: 25px 20px;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            box-sizing: border-box;
+        }
+
+        lite-youtube:hover::before {
+            color: white;
+        }
+
+        lite-youtube::after {
+            content: "";
+            display: block;
+            padding-bottom: calc(100% / (16 / 9));
+        }
+        
+        lite-youtube > iframe {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            border: 0;
+        }
+
+        lite-youtube > .lyt-playbtn {
+            display: block;
+            width: 100%;
+            height: 100%;
+            background: no-repeat center/68px 48px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 68 48"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="red"/><path d="M45 24 27 14v20" fill="white"/></svg>');
+            position: absolute;
+            cursor: pointer;
+            z-index: 1;
+            filter: grayscale(100%);
+            transition: filter .1s cubic-bezier(0, 0, 0.2, 1);
+            border: 0;
+        }
+
+        lite-youtube:hover > .lyt-playbtn,
+        lite-youtube .lyt-playbtn:focus {
+            filter: none;
+        }
+
+        lite-youtube.lyt-activated {
+            cursor: unset;
+        }
+
+        lite-youtube.lyt-activated::before,
+        lite-youtube.lyt-activated > .lyt-playbtn {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .lyt-visually-hidden {
+            clip: rect(0 0 0 0);
+            clip-path: inset(50%);
+            height: 1px;
+            overflow: hidden;
+            position: absolute;
+            white-space: nowrap;
+            width: 1px;
+        }
+
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+        
+        @media (min-width: 640px) {
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .docs-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 767px) {
+            body {
+                padding-top: 60px; /* Memberikan ruang untuk header sticky */
+            }
+            
+            header {
+                position: fixed; /* Ganti dari sticky ke fixed untuk mobile */
+            }
+            
+            #home {
+                padding-top: 50px; 
+                
+            }
+            
+            .product-card {
+                padding: 20px;
+                margin: 0 -15px; /* Memberikan sedikit ruang negatif di samping */
+                width: calc(100% + 30px); /* Mengkompensasi margin negatif */
+                border-radius: 0;
+            }
+            
+            .product-image img {
+                max-width: 100%;
+                height: auto;
+            }
+            
+            .spec-item {
+                flex-direction: column;
+                gap: 4px;
+            }
+            
+            .spec-item span:first-child {
+                font-weight: 600;
+                color: #004455;
+            }
+            
+            .spec-item span:last-child {
+                margin-left: 0;
+            }
+
+            .mobile-login-btn {
+                display: inline-flex;
+                margin: 0;
+                padding: 8px 12px;
+                font-size: 0.9rem;
+            }
+            
+            .nav-desktop .login-btn {
+                display: none; /* Sembunyikan tombol masuk di nav desktop pada mobile */
+            }
+            
+            #menu-toggle {
+                font-size: 1.3rem;
+            }
+
+        }
+
+        @media (min-width: 768px) {
+            .nav-desktop {
+                display: flex;
+            }
+            
+            #menu-toggle {
+                display: none;
+            }
+            
+            .hero-container {
+                display: flex;
+                align-items: center;
+                gap: 40px;
+            }
+            
+            .hero-content {
+                width: 50%;
+                margin-bottom: 0;
+            }
+            
+            .benefits-container {
+                flex-direction: row;
+                align-items: center;
+            }
+            
+            .benefits-image {
+                width: 50%;
+            }
+            
+            .benefits-list {
+                width: 50%;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .media-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .advisors-grid {
+                flex-direction: row;
+                justify-content: center;
+                gap: 20px;
+            }
+            
+            .team-card {
+                width: auto;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .features-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .team-grid {
+                grid-template-columns: repeat(3, 1fr);
+                max-width: 1200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo-container">
+                <img src="assets/Logo.webp" alt="SWABHUM Logo" style="height: 40px; width: auto;">
+                <h1 style="margin-left: 10px; margin-top: 17px;">SWABHUM</h1>
+            </div>
+            
+            <div class="mobile-header-right"> <!-- Tambahkan div wrapper baru ini -->
+                <a href="data1.html" class="login-btn mobile-login-btn"> <!-- Tambahkan class mobile-login-btn -->
+                     Masuk
+                </a>
+                <button id="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <nav class="nav-desktop">
+                <a href="#home" class="nav-link">Beranda</a>
+                <a href="#features" class="nav-link">Fitur</a>
+                <a href="#benefits" class="nav-link">Manfaat</a>
+                <a href="#specs" class="nav-link">Produk</a>
+                <a href="#media" class="nav-link">Media</a>
+                <a href="#team" class="nav-link">Tim Kami</a>
+                <a href="data1.html" class="login-btn">
+                    <i class="fas fa-sign-in-alt"></i> Masuk
+                </a>
+            </nav>
+        </div>
+        
+        <div id="mobile-menu" class="hidden">
+            <div class="container" style="display: flex; flex-direction: column;">
+                <a href="#home" class="nav-link">Beranda</a>
+                <a href="#features" class="nav-link">Fitur</a>
+                <a href="#benefits" class="nav-link">Manfaat</a>
+                <a href="#specs" class="nav-link">Produk</a>
+                <a href="#media" class="nav-link">Media</a>
+                <a href="#team" class="nav-link">Tim Kami</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="home">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <h2>Solusi <span>Nyaman</span> untuk Sarang Walet yang<span> Berkualitas</span></h2>
+                <p>SWABHUM hadir untuk menciptakan kenyamanan bagi burung walet Anda di gedung walet, memastikan sarang terus berkembang dengan optimal.</p>
+            </div>
+            <div class="hero-image">
+                <img src="assets/walet.webp" 
+                    srcset="assets/walet-275.webp 275w, 
+                            assets/walet-550.webp 550w"
+                    sizes="(max-width: 640px) 275px, 
+                            550px"
+                    width="550" 
+                    height="453"
+                    alt="Swallow building"
+                    class="rounded-xl"
+                    loading="eager"
+                    decoding="async">
+            </div>
+        </div>
+    </section>
+
+    <section id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Fitur <span>Alat</span></h2>
+                <p>Humidifier Burung Walet SWABHUM dilengkapi dengan berbagai fitur untuk memenuhi kebutuhan peternak walet.</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <h3>Kontrol Kelembaban Otomatis</h3>
+                    <p>Sistem sensor cerdas yang secara otomatis mengatur tingkat kelembaban sesuai kebutuhan ideal burung walet (75-95%) dan suhu (26-29°C).</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-sliders"></i>
+                    </div>
+                    <h3>Kontrol via Website</h3>
+                    <p>Pantau dan atur humidifier dari mana saja melalui aplikasi khusus dengan koneksi WiFi atau Bluetooth.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3>Data Logger Sistem</h3>
+                    <p>Data logger terintegrasi untuk memantau kinerja secara otomatis.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="benefits">
+        <div class="container">
+            <div class="section-title">
+                <h2>Manfaat <span>Penggunaan</span></h2>
+                <p>Tingkatkan produktivitas peternakan walet Anda dengan humidifier yang dirancang khusus untuk kebutuhan burung walet.</p>
+            </div>
+            
+            <div class="benefits-container">
+                <div class="benefits-image">
+                    <img src="assets/example.webp" alt="Manfaat Humidifier Walet" class="rounded-xl">
+                </div>
+                
+                <div class="benefits-list">
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="benefit-text">
+                            <h3>Meningkatkan Kualitas Sarang</h3>
+                            <p>Kelembaban optimal menghasilkan sarang walet yang lebih tebal, putih bersih, dan bernilai jual tinggi.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="benefit-text">
+                            <h3>Mempercepat Produksi</h3>
+                            <p>Lingkungan yang nyaman mendorong walet lebih cepat membangun sarang, memperpendek siklus panen.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="benefit-text">
+                            <h3>Mengurangi Stress Walet</h3>
+                            <p>Kelembaban stabil mengurangi stress pada walet sehingga lebih betah tinggal di sarang Anda.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="benefit-text">
+                            <h3>Menghemat Biaya Operasional</h3>
+                            <p>Teknologi hemat energi mengurangi biaya listrik hingga 40% dibanding sistem konvensional.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="specs">
+        <div class="container">
+            <div class="section-title">
+                <h2>Produk <span>Kami</span></h2>
+                <p>Kami memiliki dua alat yaitu sistem alat utama dan alat tambahan untuk memenuhi pembacaan kondisi di rumah walet.</p>
+            </div>
+            
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-header">
+                        <h3>SWABHUM</h3>
+                        <p>Sistem Utama Alat</p>
+                    </div>
+                    
+                    <div class="product-image">
+                        <img src="assets/swabhum.webp" alt="SWABHUM">
+                    </div>
+                    
+                    <div class="product-specs">
+                        <div class="spec-item">
+                            <span>Daya Listrik</span>
+                            <span>90W (AC 220V)</span>
+                        </div>
+                        <div class="spec-item">
+                            <span>Dimensi</span>
+                            <span>28cm x 28cm x 27cm</span>
+                        </div>
+                        <div class="spec-item">
+                            <span>Berat</span>
+                            <span>5 kg</span>
+                        </div>
+                        <div class="spec-item">
+                            <span>Volume</span>
+                            <span>1.8 Liter</span>
+                        </div>
+                        <div class="spec-item">
+                            <span>Sensor Suhu dan Kelembapan</span>
+                            <span>SHT20</span>
+                        </div>
+                        <div class="spec-item">
+                            <span>Sensor Ketinggian Air</span>
+                            <span>Floating Switch</span>
+                        </div>
+                        <div class="spec-item">
+                            <span>Display</span>
+                            <span>LCD 16x2</span>
+                        </div>
+                        <div class="spec-item">
+                            <span>Kipas</span>
+                            <span>4.000 rpm</span>
+                        </div>
+                        <div class="spec-item">
+                            <span>Humidifier</span>
+                            <span>6 mata</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-header">
+                        <h3>Node</h3>
+                        <p>Sistem Tambahan Alat</p>
+                    </div>
+                    
+                    <div class="product-image">
+                        <img src="assets/node.webp" alt="Node">
+                    </div>
+                    
+                    <div class="product-specs">
+                        <div class="spec-item">
+                            <span>Daya Listrik</span>
+                            <span>30W (AC 220V)</span>
+                        </div>
+                        <div class="spec-item">
+                            <span>Dimensi</span>
+                            <span>12cm x 6cm x 4.5cm</span>
+                        </div>
+                        <div class="spec-item">
+                            <span>Berat</span>
+                            <span>1 kg</span>
+                        </div>
+                        <div class="spec-item">
+                            <span>Sensor Suhu dan Kelembapan</span>
+                            <span>DHT22</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="media">
+        <div class="container">
+            <div class="section-title">
+                <h2>Media <span>Kami</span></h2>
+                <p>Tentang produk kami bisa dilihat melalui video dan dokumen berikut.</p>
+            </div>
+            
+            <div class="media-grid">
+                <div class="media-section">
+                    <h3>Video Produk</h3>
+                    <lite-youtube videoid="B-XvOhukiK8"></lite-youtube>
+                </div>
+                
+                <div class="media-section">
+                    <h3>Dokumen Produk</h3>
+                    <div class="docs-grid">
+                        <div class="doc-card">
+                            <div class="doc-icon">
+                                <i class="fas fa-file-image"></i>
+                            </div>
+                            <h4>Poster Produk</h4>
+                            <a href="https://drive.google.com/file/d/1-_qsRYPlQt_rAP-wvHcQom3AOqv0iMLq/view?usp=sharing" class="download-btn" target="_blank">
+                                <i class="fas fa-book-open"></i> View & Download
+                            </a>
+                        </div>
+                        
+                        <div class="doc-card">
+                            <div class="doc-icon">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <h4>Buku Manual</h4>
+                            <a href="manualbook.html" class="download-btn" target="_blank">
+                                <i class="fas fa-book-open"></i> View
+                            </a>
+                            <a href="https://drive.google.com/file/d/1bw20FAuPrzsW1EIM21brr1FXo_1OVl3s/view?usp=sharing" class="download-btn" target="_blank">
+                                <i class="fas fa-download"></i> Download
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="team">
+        <div class="container">
+            
+            <div class="section-title" style="margin-top: 60px;">
+                <h2>Dosen <span>Pembimbing</span></h2>
+            </div>
+            
+            <div class="team-grid advisors-grid">
+                <div class="team-card">
+                    <img src="assets/pak_pur.webp" width="128" height="128" alt="Purwono Prasetyawan" class="team-image">
+                    <h4>Purwono Prasetyawan, S.T., M.T.</h4>
+                    <p>Pembimbing 1</p>
+                    <div class="social-links">
+                        <a href="https://www.linkedin.com/in/purwono-prasetyawan-6a0316132/" target="_blank">
+                            <i class="fab fa-linkedin"></i>
+                            <span class="visually-hidden">LinkedIn profile</span>
+                        </a>
+                        <a href="mailto:purwono.prasetyawan@el.itera.ac.id" target="_blank">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="team-card">
+                    <img src="assets/pak_efa.webp" width="128" height="128" alt="Efa Maydhona Saputra" class="team-image">
+                    <h4>Efa Maydhona Saputra, S.T., M.T.</h4>
+                    <p>Pembimbing 2</p>
+                    <div class="social-links">
+                        <a href="https://www.linkedin.com/in/efa-maydhona/" target="_blank">
+                            <i class="fab fa-linkedin"></i>
+                            <span class="visually-hidden">LinkedIn profile</span>
+                        </a>
+                        <a href="mailto:maydhona@el.itera.ac.id" target="_blank">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section-title" style="margin-top: 60px;">
+                <h2>Tim <span>Kami</span></h2>
+            </div>
+            
+            <div class="team-grid">
+                <div class="team-card">
+                    <img src="assets/deni.webp" width="128" height="128" alt="Deni Rio Ardiansah" class="team-image">
+                    <h4>Deni Rio Ardiansah</h4>
+                    <p>Subsistem Kendali</p>
+                    <div class="social-links">
+                        <a href="#" target="_blank">
+                            <i class="fab fa-linkedin"></i>
+                            <span class="visually-hidden">LinkedIn profile</span>
+                        </a>
+                        <a href="https://www.instagram.com/dnraa._/?utm_source=ig_web_button_share_sheet" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="mailto:deni.121130010@student.itera.ac.id" target="_blank">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="team-card">
+                    <img src="assets/rangga.webp" width="128" height="128" alt="Rangga Andhika Fadillah" class="team-image">
+                    <h4>Rangga Andhika Fadillah</h4>
+                    <p>Subsistem Monitoring</p>
+                    <div class="social-links">
+                        <a href="https://www.linkedin.com/in/randhika/" target="_blank">
+                            <i class="fab fa-linkedin"></i>
+                            <span class="visually-hidden">LinkedIn profile</span>
+                        </a>
+                        <a href="https://www.instagram.com/rangga.a.f_/" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="mailto:rangga.121130026@student.itera.ac.id" target="_blank">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="team-card">
+                    <img src="assets/akmal.webp" width="128" height="128" alt="Muhammad Akmal Shani" class="team-image">
+                    <h4>Muhammad Akmal Shani</h4>
+                    <p>Subsistem Instrumentasi</p>
+                    <div class="social-links">
+                        <a href="https://www.linkedin.com/in/muhammad-akmal-shani-58b230220/" target="_blank">
+                            <i class="fab fa-linkedin"></i>
+                            <span class="visually-hidden">LinkedIn profile</span>
+                        </a>
+                        <a href="https://www.instagram.com/mmalshann?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="mailto:muhammad.121130163@student.itera.ac.id" target="_blank">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 <strong>SWABHUM</strong></p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/6287742132626"  target="_blank" class="whatsapp-btn" aria-label="Contact us on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+        <span class="visually-hidden">WhatsApp</span>
+    </a>
+
+    <button id="back-to-top" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Tambahkan ini ke script yang sudah ada
+        window.addEventListener('scroll', () => {
+            // Tutup mobile menu saat scroll
+            if (!mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.add('hidden');
+            }
+            
+            // Back to top button logic
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.remove('hidden');
+            } else {
+                backToTopButton.classList.add('hidden');
+            }
+        });
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Back to Top Button
+        const backToTopButton = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.remove('hidden');
+            } else {
+                backToTopButton.classList.add('hidden');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+        // Smooth Scrolling for Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+        
+        // YouTube Embed Custom Element
+        class LiteYTEmbed extends HTMLElement {
+            connectedCallback() {
+                this.videoId = this.getAttribute('videoid');
+
+                let playBtnEl = this.querySelector('.lyt-playbtn,.lty-playbtn');
+                this.playLabel = (playBtnEl && playBtnEl.textContent.trim()) || this.getAttribute('playlabel') || 'Play';
+
+                this.dataset.title = this.getAttribute('title') || '';
+
+                if (!this.style.backgroundImage) {
+                    this.style.backgroundImage = `url("https://i.ytimg.com/vi/${this.videoId}/hqdefault.jpg")`;
+                    this.upgradePosterImage();
+                }
+
+                if (!playBtnEl) {
+                    playBtnEl = document.createElement('button');
+                    playBtnEl.type = 'button';
+                    playBtnEl.classList.add('lyt-playbtn', 'lty-playbtn');
+                    this.append(playBtnEl);
+                }
+                if (!playBtnEl.textContent) {
+                    const playBtnLabelEl = document.createElement('span');
+                    playBtnLabelEl.className = 'lyt-visually-hidden';
+                    playBtnLabelEl.textContent = this.playLabel;
+                    playBtnEl.append(playBtnLabelEl);
+                }
+
+                this.addNoscriptIframe();
+
+                if (playBtnEl.nodeName === 'A') {
+                    playBtnEl.removeAttribute('href');
+                    playBtnEl.setAttribute('tabindex', '0');
+                    playBtnEl.setAttribute('role', 'button');
+                    playBtnEl.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            this.activate();
+                        }
+                    });
+                }
+
+                this.addEventListener('pointerover', LiteYTEmbed.warmConnections, { once: true });
+                this.addEventListener('focusin', LiteYTEmbed.warmConnections, { once: true });
+                this.addEventListener('click', this.activate);
+
+                this.needsYTApi = this.hasAttribute('js-api') || navigator.vendor.includes('Apple') || navigator.userAgent.includes('Mobi');
+            }
+
+            static addPrefetch(kind, url, as) {
+                const linkEl = document.createElement('link');
+                linkEl.rel = kind;
+                linkEl.href = url;
+                if (as) {
+                    linkEl.as = as;
+                }
+                document.head.append(linkEl);
+            }
+
+            static warmConnections() {
+                if (LiteYTEmbed.preconnected) return;
+
+                LiteYTEmbed.addPrefetch('preconnect', 'https://www.youtube-nocookie.com');
+                LiteYTEmbed.addPrefetch('preconnect', 'https://www.google.com');
+                LiteYTEmbed.addPrefetch('preconnect', 'https://googleads.g.doubleclick.net');
+                LiteYTEmbed.addPrefetch('preconnect', 'https://static.doubleclick.net');
+
+                LiteYTEmbed.preconnected = true;
+            }
+
+            fetchYTPlayerApi() {
+                if (window.YT || (window.YT && window.YT.Player)) return;
+
+                this.ytApiPromise = new Promise((res, rej) => {
+                    const el = document.createElement('script');
+                    el.src = 'https://www.youtube.com/iframe_api';
+                    el.async = true;
+                    el.onload = () => {
+                        YT.ready(res);
+                    };
+                    el.onerror = rej;
+                    this.append(el);
+                });
+            }
+
+            async getYTPlayer() {
+                if (!this.playerPromise) {
+                    await this.activate();
+                }
+
+                return this.playerPromise;
+            }
+
+            async addYTPlayerIframe() {
+                this.fetchYTPlayerApi();
+                await this.ytApiPromise;
+
+                const videoPlaceholderEl = document.createElement('div');
+                this.append(videoPlaceholderEl);
+
+                const paramsObj = Object.fromEntries(this.getParams().entries());
+
+                this.playerPromise = new Promise((resolve) => {
+                    const player = new YT.Player(videoPlaceholderEl, {
+                        width: '100%',
+                        videoId: this.videoId,
+                        playerVars: paramsObj,
+                        events: {
+                            onReady: (event) => {
+                                event.target.playVideo();
+                                resolve(player);
+                            },
+                        },
+                    });
+                });
+            }
+
+            addNoscriptIframe() {
+                const iframeEl = this.createBasicIframe();
+                const noscriptEl = document.createElement('noscript');
+                noscriptEl.innerHTML = iframeEl.outerHTML;
+                this.append(noscriptEl);
+            }
+
+            getParams() {
+                const params = new URLSearchParams(this.getAttribute('params') || []);
+                params.append('autoplay', '1');
+                params.append('playsinline', '1');
+                return params;
+            }
+
+            async activate() {
+                if (this.classList.contains('lyt-activated')) return;
+                this.classList.add('lyt-activated');
+
+                if (this.needsYTApi) {
+                    return this.addYTPlayerIframe(this.getParams());
+                }
+
+                const iframeEl = this.createBasicIframe();
+                this.append(iframeEl);
+                iframeEl.focus();
+            }
+
+            createBasicIframe() {
+                const iframeEl = document.createElement('iframe');
+                iframeEl.width = 560;
+                iframeEl.height = 315;
+                iframeEl.title = this.playLabel;
+                iframeEl.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
+                iframeEl.allowFullscreen = true;
+                iframeEl.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(this.videoId)}?${this.getParams().toString()}`;
+                return iframeEl;
+            }
+
+            upgradePosterImage() {
+                setTimeout(() => {
+                    const webpUrl = `https://i.ytimg.com/vi_webp/${this.videoId}/sddefault.webp`;
+                    const img = new Image();
+                    img.fetchPriority = 'low';
+                    img.referrerpolicy = 'origin';
+                    img.src = webpUrl;
+                    img.onload = (e) => {
+                        const noAvailablePoster = e.target.naturalHeight == 90 && e.target.naturalWidth == 120;
+                        if (noAvailablePoster) return;
+
+                        this.style.backgroundImage = `url("${webpUrl}")`;
+                    };
+                }, 100);
+            }
+        }
+        customElements.define('lite-youtube', LiteYTEmbed);
+    </script>
+</body>
+</html>

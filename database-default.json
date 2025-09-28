@@ -1,0 +1,21 @@
+{
+  "UsersData": {
+    "f0D3LGZ4tMfiRDOpjf0TfnUy4123": {
+      "monitoring": {
+        "humidity": 76.6,
+        "temperature": 31.3
+      },
+      "outputs": {
+        "digital": {
+          "4": 0,
+          "5": 1
+        },
+        "message": "Ini untuk Message",
+        "threshold": 28
+      },
+      "sensor": {
+          "by": "Randhika"
+      }
+    }
+  }
+}

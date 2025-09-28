@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SWABHUM - Dashboard</title>
+    <link rel="icon" href="assets/Logo.webp" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://www.gstatic.com/firebasejs/8.8.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.8.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.8.1/firebase-database.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://code.highcharts.com/highcharts.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <link rel="stylesheet" href="css/data.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+</head>
+<body>
+    <nav class="sidebar close">
+        <header>
+            <div class="image-text">
+                    <span class="image">
+                        <a href="index.html">
+                            <img src="assets/Logo.webp" alt="Logo">
+                        </a>
+                    </span>
+                <div class="text logo-text">
+                    <span class="name">SWABHUM</span>
+                    <span class="profession">dashboard</span>
+                </div>
+            </div>
+            <i class='bi bi-chevron-right toggle'></i>
+        </header>
+
+        <div class="menu-bar">
+            <div class="menu">
+                <ul class="menu-links">
+                <li class="nav-link" id="nav-monitoring">
+                    <a href="javascript:void(0)" onclick="changePage('monitoring')">
+                    <i class='bi bi-house icon'></i>
+                    <span class="text nav-text">Monitoring</span>
+                    </a>
+                </li>
+                <li class="nav-link" id="nav-kontrol">
+                    <a href="javascript:void(0)" onclick="changePage('kontrol')">
+                    <i class='bi bi-sliders icon'></i>
+                    <span class="text nav-text">Kontrol</span>
+                    </a>
+                </li>
+                <li class="nav-link" id="nav-data">
+                    <a href="javascript:void(0)" onclick="changePage('data')">
+                    <i class='bi bi-database icon'></i>
+                    <span class="text nav-text">Data</span>
+                    </a>
+                </li>
+                <li class="nav-link" id="nav-notif">
+                    <a href="javascript:void(0)" onclick="changePage('notif')">
+                    <i class='bi bi-bell icon'></i>
+                    <span class="text nav-text">Notifikasi</span>
+                    </a>
+                </li>
+                <li class="nav-link mobile-logout" id="nav-logout" style="display: none;">
+                    <a href="#" id="mobile-logout-link">
+                    <i class='bi bi-box-arrow-left icon' data-bs-toggle="modal" data-bs-target="#logout-modal"></i>
+                    <span class="text nav-text">Keluar</span>
+                    </a>
+                </li>
+                </ul>
+            </div>
+            
+            <div class="bottom-content desktop-login">
+                <li class="">
+                <a class="nav-link" href="#" id="login-link">
+                    <i class='bi bi-box-arrow-in-right icon' id="loginBtn" data-bs-toggle="modal" data-bs-target="#login-modal"></i>
+                </a>
+                </li>
+                <li class="">
+                <a class="nav-link" href="#" id="logout-link" style="display: none;">
+                    <i class="bi bi-box-arrow-left icon" id="logoutBtn" data-bs-toggle="modal" data-bs-target="#logout-modal"></i>
+                </a>
+                </li>
+                <span class="text nav-text" id="user-details" style="display: none; text-align:center;"></span>
+                
+                <li class="mode">
+                <div class="sun-moon">
+                    <i class='bi bi-moon icon moon'></i>
+                    <i class='bi bi-brightness-high icon sun'></i>
+                </div>
+                <span class="mode-text text">Dark mode</span>
+                <div class="toggle-switch">
+                    <span class="switch"></span>
+                </div>
+                </li>
+            </div>
+        </div>
+    </nav>
+
+    <section class="home">
+        <div class="modal fade" id="login-modal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title" id="loginModalLabel">Masuk</h1>
+                    </div>
+                    <div class="modal-body">
+                        <form id="login-form">
+                            <div class="mb-3">
+                                <label for="input-email" class="form-label">
+                                    <i class="bi bi-envelope me-2"></i>Alamat Email
+                                </label>
+                                <input type="email" class="form-control" id="input-email" placeholder="Masukkan email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="input-password" class="form-label">
+                                    <i class="bi bi-lock me-2"></i>Password
+                                </label>
+                                <input type="password" class="form-control" id="input-password" placeholder="Masukkan password" required>
+                            </div>
+                            <div class="d-grid">
+                                <button type="submit" class="btn submit btn-lg">
+                                    <i class="bi bi-box-arrow-in-right me-2"></i>Masuk
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer justify-content-center">
+                        <h3 class="mb-2"><a href="#" class="text-primary" id="reset-link">Lupa password?</a></h3>
+                        <h3>Belum punya akun? <a href="#" class="text-primary" id="signup-link">Daftar disini</a></h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+       <div class="modal fade" id="signup-modal" tabindex="-1" aria-labelledby="signupModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title" id="signupModalLabel">Daftar</h1>
+                    </div>
+                    <div class="modal-body">
+                        <form id="signup-form">
+                            <div class="mb-3">
+                                <label for="signup-email" class="form-label">
+                                    <i class="bi bi-envelope me-2"></i>Alamat Email
+                                </label>
+                                <input type="email" class="form-control" id="signup-email" placeholder="Masukkan email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="signup-password" class="form-label">
+                                    <i class="bi bi-lock me-2"></i>Password
+                                </label>
+                                <input type="password" class="form-control" id="signup-password" placeholder="Masukkan password" required>
+                                <div class="password-strength mt-2">
+                                    <div class="progress" style="height: 5px;">
+                                        <div id="password-strength-bar" class="progress-bar" role="progressbar"></div>
+                                    </div>
+                                    <small id="password-strength-text" class="text-muted"></small>
+                                </div>
+                            </div>
+                            <div class="d-grid">
+                                <button type="submit" class="btn submit btn-lg">
+                                    <i class="bi bi-person-add me-2"></i>Daftar
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer justify-content-center">
+                        <h3 class="mb-0">Sudah punya akun? <a href="#" class="text-primary" id="login-link-signup">Masuk</a></h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="logout-modal" tabindex="-1" aria-labelledby="logoutModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title" id="logoutModalLabel">Keluar</h1>
+                    </div>
+                    <div class="modal-body text-center">
+                        <i class="bi bi-box-arrow-left fs-1 mb-3 logout-icon"></i>
+                        <h1>Apakah anda ingin keluar?</h1>
+                    </div>
+                    <div class="modal-footer">
+                        <button id="logout" type="button" class="btn btn-danger">
+                            <i class="bi bi-box-arrow-left me-2"></i>Keluar
+                        </button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                            <i class="bi bi-x me-2"></i>Tidak
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+
+        <div class="modal fade" id="reset-modal" tabindex="-1" aria-labelledby="resetModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title" id="resetModalLabel">Reset Password</h1>
+                    </div>
+                    <div class="modal-body">
+                        <form id="reset-form">
+                            <div class="mb-3">
+                                <label for="reset-email" class="form-label">
+                                    <i class="bi bi-envelope me-2"></i>Alamat Email
+                                </label>
+                                <input type="email" class="form-control" id="reset-email" placeholder="Masukkan email" required>
+                            </div>
+                            <div class="d-grid">
+                                <button type="submit" class="btn submit btn-lg">
+                                    <i class="bi bi-send me-2"></i>Kirim Link Reset Password
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer justify-content-center">
+                        <h3>Ingat password akun? <a href="#" class="text-primary" id="login-link-reset">Masuk</a></h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="downloadModal" tabindex="-1" aria-labelledby="downloadModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="downloadModalLabel">Pilih Format Unduh</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                    </div>
+                    <div class="modal-body text-center">
+                        <i class="bi bi-download fs-1 mb-3 logout-icon"></i>
+                        <h1>Silakan pilih format file untuk mengunduh data</h1>
+                        <button id="download-csv" class="btn btn-download btn-sm">CSV</button>
+                        <button id="download-pdf" class="btn btn-download btn-sm">PDF</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="confirmDeleteModal" tabindex="-1" aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="confirmDeleteModalLabel">Konfirmasi Hapus Data</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="text-center">
+                            <i class="bi bi-exclamation-triangle-fill fs-1 mb-3"></i>
+                            <h1>Apakah Anda yakin ingin menghapus semua data dari Device 2?</h1>
+                            <small class="text-muted">Aksi ini akan menghapus semua data monitoring dan kontrol dari device ini dan tidak dapat dikembalikan.</small>
+                        </div>
+                    </div>
+                    <div class="modal-footer justify-content-center">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                        <button type="button" class="btn btn-danger" id="confirm-delete-device">Ya, Hapus Data</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="signedOutMessage" class="text-center" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; display: block;">Tunggu Sebentar....</div>
+        
+        <div class="container mt-1 mb-4" id="dashboardSignedIn" style="display: none;">
+            <div class="container mt-1 mb-4" id="kontrolPage" style="display: none;">
+                <section class="row mb-3">
+                    <div class="col-sm mb-3 text-center">
+                        <div class="card">
+                            <h1 class="card-header"> Kipas: <span id="btn1State"></span></h1>
+                            <div class="card-body">
+                                <label class="switch">
+                                    <input type="checkbox" id="btn1Toggle">
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm mb-3 text-center">
+                        <div class="card">
+                            <h1 class="card-header"> Humidifier: <span id="btn2State"></span></h1>
+                            <div class="card-body">
+                                <label class="switch">
+                                    <input type="checkbox" id="btn2Toggle">
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm mb-3 text-center">
+                        <div class="card">
+                            <h1 class="card-header"> Solenoid Valve: <span id="btn3State"></span></h1>
+                            <div class="card-body">
+                                <label class="switch">
+                                    <input type="checkbox" id="btn3Toggle">
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm mb-3 text-center">
+                        <div class="card">
+                            <h1 class="card-header">Mode Otomatis: <span id="btn4State"></span></h1>
+                            <div class="card-body">
+                                <label class="switch">
+                                    <input type="checkbox" id="btn4Toggle">
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="row mb-3">
+                    <div class="col-6 mb-3 text-center">
+                        <div class="card">
+                            <div class="card-header">
+                                <h1>Batas Atas Suhu</h1>
+                            </div>
+                            <div class="card-body">
+                                <h2 class="card-title" id="sld1Value"></h2>
+                                <input id="sld1" type="number" style="width:50%; text-align:center;" placeholder="-">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 mb-3 text-center">
+                        <div class="card">
+                            <div class="card-header">
+                                <h1>Batas Bawah Suhu</h1>
+                            </div>
+                            <div class="card-body">
+                                <h2 class="card-title" id="sld2Value"></h2>
+                                <input id="sld2" type="number" style="width:50%; text-align:center;" placeholder="-">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 mb-3 text-center">
+                        <div class="card">
+                            <div class="card-header">
+                                <h1>Batas Atas Kelembapan</h1>
+                            </div>
+                            <div class="card-body">
+                                <h2 class="card-title" id="sld3Value"></h2>
+                                <input id="sld3" type="number" style="width:50%; text-align:center;" placeholder="-">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 mb-3 text-center">
+                        <div class="card">
+                            <div class="card-header">
+                                <h1>Batas Bawah Kelembapan</h1>
+                            </div>
+                            <div class="card-body">
+                                <h2 class="card-title" id="sld4Value"></h2>
+                                <input id="sld4" type="number" style="width:50%; text-align:center;" placeholder="-">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="container mt-4 mb-4" id="monitoringPage" style="display: none;">
+                <div class="row mb-1">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h1 class="mb-0">Device 2</h1>
+                                <span id="connection-status" class="badge fs-6 me-2">-</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="row align-items-center">
+                                    <div class="col-md-4">
+                                        <select class="form-select" id="device-selector">
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <button id="delete-device-data" class="btn btn-danger btn-sm ms-2" 
+                                                data-bs-toggle="modal" data-bs-target="#confirmDeleteModal">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="d-flex align-items-center justify-content-end">
+                                            <small class="text-muted" id="last-update-time">
+                                                Last update: <span id="last-update-timestamp">-</span>
+                                            </small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm">
+                        <div class="row mb-1">
+                            <div class="col-md-4 mb-1 text-center">
+                                <div class="card sensor-card">
+                                    <div class="card-header d-flex justify-content-between align-items-center">
+                                        <h1>Suhu</h1>
+                                    </div>
+                                    <div class="card-body d-flex justify-content-between align-items-center">
+                                        <h2 class="card-title">
+                                            <span id="temperature" class="sensor-value">-</span> ºC
+                                        </h2>
+                                        <div class="mb-2">
+                                            <small class="text-muted">Batas: <span id="temp-min-threshold">-</span>º - <span id="temp-max-threshold">-</span>ºC</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4 mb-1 text-center">
+                                <div class="card sensor-card">
+                                    <div class="card-header d-flex justify-content-between align-items-center">
+                                        <h1>Kelembapan</h1>
+                                    </div>
+                                    <div class="card-body d-flex justify-content-between align-items-center">
+                                        <h2 class="card-title">
+                                            <span id="humidity" class="sensor-value">-</span> %
+                                        </h2>
+                                        <div class="mb-2">
+                                            <small class="text-muted">Batas: <span id="hum-min-threshold">-</span> - <span id="hum-max-threshold">-</span>%</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4 mb-1 text-center">
+                                <div class="card sensor-card">
+                                    <div class="card-header d-flex justify-content-between align-items-center">
+                                        <h1>Ketinggian Air</h1>
+                                    </div>
+                                    <div class="card-body card-body d-flex justify-content-between align-items-center">
+                                        <h2 class="card-title">
+                                            <span id="water" class="sensor-value">-</span>
+                                        </h2>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mb-1 ">
+                            <div class="col-6 col-lg-3 mb-1 text-center">
+                                <div class="card">
+                                    <div class="card-header d-flex justify-content-between align-items-center">
+                                        <h1>Node 1</h1>
+                                        <span class="badge fs-6 node-status" id="node1-status">-</span>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-6 border-end">
+                                                <h2 class="card-title">
+                                                    <span id="temperature1">-</span>ºC
+                                                </h2>
+                                            </div>
+                                            
+                                            <div class="col-6">
+                                                <h2 class="card-title">
+                                                    <span id="humidity1">-</span>%
+                                                </h2>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-lg-3 mb-1 text-center">
+                                <div class="card">
+                                    <div class="card-header d-flex justify-content-between align-items-center">
+                                        <h1>Node 2</h1>
+                                        <span class="badge fs-6 node-status" id="node2-status">-</span>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-6 border-end">
+                                                <h2 class="card-title">
+                                                    <span id="temperature2">-</span>ºC
+                                                </h2>
+                                            </div>
+                                            
+                                            <div class="col-6">
+                                                <h2 class="card-title">
+                                                    <span id="humidity2">-</span>%
+                                                </h2>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-lg-3 mb-1 text-center">
+                                <div class="card">
+                                    <div class="card-header d-flex justify-content-between align-items-center">
+                                        <h1>Node 3</h1>
+                                        <span class="badge fs-6 node-status" id="node3-status">-</span>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-6 border-end">
+                                                <h2 class="card-title">
+                                                    <span id="temperature3">-</span>ºC
+                                                </h2>
+                                            </div>
+                                            
+                                            <div class="col-6">
+                                                <h2 class="card-title">
+                                                    <span id="humidity3">-</span>%
+                                                </h2>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-lg-3 mb-1 text-center">
+                                <div class="card">
+                                    <div class="card-header d-flex justify-content-between align-items-center">
+                                        <h1>Node 4</h1>
+                                        <span class="badge fs-6 node-status" id="node4-status">-</span>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-6 border-end">
+                                                <h2 class="card-title">
+                                                    <span id="temperature4">-</span>ºC
+                                                </h2>
+                                            </div>
+                                            
+                                            <div class="col-6">
+                                                <h2 class="card-title">
+                                                    <span id="humidity4">-</span>%
+                                                </h2>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6 col-lg-6 mb-3">
+                                <div class="card">
+                                    <div class="card-header d-flex justify-content-between align-items-center">
+                                        <h1>Grafik Suhu</h1>
+                                        <div class="time-range-selector">
+                                            <select class="form-select form-select-sm" id="temperature-time-range">
+                                                <option value="5m">5 Menit</option>
+                                                <option value="15m">15 Menit</option>
+                                                <option value="30m">30 Menit</option>
+                                                <option value="1h">1 Jam</option>
+                                                <option value="3h">3 Jam</option>
+                                                <option value="6h">6 Jam</option>
+                                                <option value="12h">12 Jam</option>
+                                                <option value="24h">24 Jam</option>
+                                                <option value="7d">7 Hari</option>
+                                                <option value="14d">14 Hari</option>
+                                                <option value="30d">30 Hari</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="chart-card-body">
+                                        <div id="chart-temperature" class="chart-container" style="height: 250px;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-6 mb-3">
+                                <div class="card">
+                                    <div class="card-header d-flex justify-content-between align-items-center">
+                                        <h1>Grafik Kelembapan</h1>
+                                        <div class="time-range-selector">
+                                            <select class="form-select form-select-sm" id="humidity-time-range">
+                                                <option value="5m">5 Menit</option>
+                                                <option value="15m">15 Menit</option>
+                                                <option value="30m">30 Menit</option>
+                                                <option value="1h">1 Jam</option>
+                                                <option value="3h">3 Jam</option>
+                                                <option value="6h">6 Jam</option>
+                                                <option value="12h">12 Jam</option>
+                                                <option value="24h">24 Jam</option>
+                                                <option value="7d">7 Hari</option>
+                                                <option value="14d">14 Hari</option>
+                                                <option value="30d">30 Hari</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="chart-card-body">
+                                        <div id="chart-humidity" class="chart-container" style="height: 250px;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container mt-4 mb-4" id="dataPage" style="display: none;">
+                <section class="row mb-3">
+                    <div class="col-sm mb-3 text-center btn-data">
+                        <div id="filter-form" class="mb-4 p-4 border rounded shadow-sm">
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                <h3 for="filter-start" class="form-label">Dari Tanggal:</h3>
+                                <input type="datetime-local" id="filter-start" class="form-control">
+                                </div>
+                                <div class="col-md-6">
+                                <h3 for="filter-end" class="form-label">Sampai Tanggal:</h3>
+                                <input type="datetime-local" id="filter-end" class="form-control">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                <h3 for="filter-temp-min" class="form-label">Minimal Suhu:</h3>
+                                <input type="number" id="filter-temp-min" class="form-control" placeholder="Celsius">
+                                </div>
+                                <div class="col-md-6">
+                                <h3 for="filter-temp-max" class="form-label">Maksimal Suhu:</h3>
+                                <input type="number" id="filter-temp-max" class="form-control" placeholder="Celsius">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                <h3 for="filter-hum-min" class="form-label">Minimal Kelembapan:</h3>
+                                <input type="number" id="filter-hum-min" class="form-control" placeholder="%">
+                                </div>
+                                <div class="col-md-6">
+                                <h3 for="filter-hum-max" class="form-label">Maksimal Kelembapan:</h3>
+                                <input type="number" id="filter-hum-max" class="form-control" placeholder="%">
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <h3 for="filter-water-state" class="form-label">Kondisi:</h3>
+                                <select id="filter-water-state" class="form-select">
+                                <option value="">Semua</option>
+                                <option value="Habis">Habis</option>
+                                <option value="Penuh">Penuh</option>
+                                <option value="Berisi">Berisi</option>
+                                </select>
+                            </div>
+                            
+                            <button id="apply-filter" class="btn btn-primary btn-sm">Terapkan Filter</button>
+                            <button id="reset-filter" class="btn btn-secondary btn-sm">Reset Filter</button>
+                            <button id="download-data-button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#downloadModal">Unduh Data</button>
+                            <button id="delete-data-button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#delete-data-modal">Hapus data</button>
+                        </div>
+                    </div>
+                </section>
+                <section class="row mb-3" id="table-container">
+                    <div class="col-mb-3 text-center">
+                        <div class="card">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr id="theader">
+                                        <th scope="col">Waktu</th>
+                                        <th scope="col">Suhu ºC</th>
+                                        <th scope="col">Kelembapan %</th>
+                                        <th scope="col">Ketinggian Air</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="table-body">
+                                </tbody>
+                            </table>
+                            <button id="load-data" class="btn btn-lg btn-block">Hasil lainnya...</button>
+                        </div>
+                    </div>
+                </section>
+                <div class="modal fade" id="delete-data-modal" tabindex="-1"  aria-labelledby="logoutModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h1 class="modal-title">Hapus Data</h1>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <h1>Apakah anda yakin ingin menghapus semua data?</h1>
+                            </div>
+                            <div class="modal-footer">
+                                <button id="delete-data" type="button" class="btn btn-danger" data-bs-dismiss="modal" aria-label="Close">Hapus</button>
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" aria-label="Close">Tidak</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container mt-4 mb-4" id="notifPage" style="display: none;">        
+                <section class="row mb-3">
+                    <div class="col-sm mb-3 text-center">
+                        <div class="card">
+                            <div class="card-header">
+                                <h1>Notifikasi WhatsApp</h1>
+                            </div>
+                        <div class="card-body card-notifikasi notifikasi mb-3">
+                            <div class="row mb-3">
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                    <label for="whatsapp-number" class="form-label">
+                                        <i class="bi bi-phone me-2"></i>Nomor WhatsApp
+                                    </label>
+                                    <input type="tel" class="form-control" id="whatsapp-number" placeholder="Contoh: 081234567890">
+                                    </div>
+                                </div>
+                            
+                                <div class="col-md-4">
+                                    <div class="mb-3 text-center">
+                                    <label class="form-label">
+                                        <i class="bi bi-bell me-2"></i>Status Notifikasi: 
+                                            <label class="form-check-label" for="notification-toggle" id="notification-status">OFF</label>
+                                    </label>
+                                    <div class="form-check form-switch">
+                                        <label class="switch">
+                                            <input type="checkbox" id="notification-toggle">
+                                            <span class="slider round"></span>
+                                        </label>
+                                    </div>
+                                    </div>
+                                </div>
+                            
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <label for="notification-delay" class="form-label">
+                                        <i class="bi bi-clock me-2"></i>Delay Notifikasi
+                                        </label>
+                                        <div class="input-group">
+                                        <input type="number" class="form-control" id="notification-delay" min="1" value="5">
+                                        <span class="input-group-text">menit</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-3">
+                                    <div class="mb-3 text-center">
+                                    <label class="form-label">
+                                        <i class="bi bi-diagram-3 me-2"></i>Node 1: 
+                                        <label class="form-check-label" for="node1-notification-toggle" id="node1-notification-status">OFF</label>
+                                    </label>
+                                    <div class="form-check form-switch">
+                                        <label class="switch">
+                                        <input type="checkbox" id="node1-notification-toggle">
+                                        <span class="slider round"></span>
+                                        </label>
+                                    </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="mb-3 text-center">
+                                    <label class="form-label">
+                                        <i class="bi bi-diagram-3 me-2"></i>Node 2: 
+                                        <label class="form-check-label" for="node2-notification-toggle" id="node2-notification-status">OFF</label>
+                                    </label>
+                                    <div class="form-check form-switch">
+                                        <label class="switch">
+                                        <input type="checkbox" id="node2-notification-toggle">
+                                        <span class="slider round"></span>
+                                        </label>
+                                    </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="mb-3 text-center">
+                                    <label class="form-label">
+                                        <i class="bi bi-diagram-3 me-2"></i>Node 3: 
+                                        <label class="form-check-label" for="node3-notification-toggle" id="node3-notification-status">OFF</label>
+                                    </label>
+                                    <div class="form-check form-switch">
+                                        <label class="switch">
+                                        <input type="checkbox" id="node3-notification-toggle">
+                                        <span class="slider round"></span>
+                                        </label>
+                                    </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="mb-3 text-center">
+                                    <label class="form-label">
+                                        <i class="bi bi-diagram-3 me-2"></i>Node 4: 
+                                        <label class="form-check-label" for="node4-notification-toggle" id="node4-notification-status">OFF</label>
+                                    </label>
+                                    <div class="form-check form-switch">
+                                        <label class="switch">
+                                        <input type="checkbox" id="node4-notification-toggle">
+                                        <span class="slider round"></span>
+                                        </label>
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row ">
+                            <div class="col-12 text-center">
+                                <button id="btn5" class="btn btn-primary btn-sm">
+                                    <i class="bi bi-save"></i> Simpan Pengaturan
+                                </button>
+                            </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-U1DAWAznBHeqEIlVSCgzq+c9gqGAJn5c/t99JyeKa9xxaYpSvHU5awsuZVVFIhvj" crossorigin="anonymous"></script>
+    <script src="script/auth.js"></script>
+    <script src="script/charts.js"></script>
+    <script src="script/data2.js"></script>
+</body>
+</html>
